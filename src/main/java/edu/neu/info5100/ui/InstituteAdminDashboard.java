@@ -10,7 +10,7 @@ public class InstituteAdminDashboard extends BaseDashboardFrame {
     @Override
     protected JComponent createContentPanel() {
         JTabbedPane tabs = new JTabbedPane();
-        tabs.addTab("Manage Courses", placeholder("Course catalogue"));
+        tabs.addTab("Manage Courses", new CourseManagementPanel(user));
         tabs.addTab("Manage Instructors", placeholder("Instructor accounts"));
         tabs.addTab("School Requests", placeholder("Seat requests from the school"));
         return tabs;
