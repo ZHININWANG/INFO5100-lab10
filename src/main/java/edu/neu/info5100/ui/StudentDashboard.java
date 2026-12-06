@@ -10,8 +10,8 @@ public class StudentDashboard extends BaseDashboardFrame {
     @Override
     protected JComponent createContentPanel() {
         JTabbedPane tabs = new JTabbedPane();
-        tabs.addTab("Browse Courses", placeholder("Courses offered by the institute"));
-        tabs.addTab("My Requests", placeholder("My certification requests"));
+        tabs.addTab("Browse Courses", new CourseBrowsePanel());
+        tabs.addTab("My Requests", new StudentRequestPanel(user));
         tabs.addTab("My Certificates", placeholder("Certificates I have earned"));
         return tabs;
     }
