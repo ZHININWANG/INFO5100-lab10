@@ -102,8 +102,9 @@ public class StudentRequestPanel extends JPanel {
                 }
             }
 
-            requestDAO.create(RequestTypes.CERTIFICATION_APPLICATION, user.getId(),
-                    admin.getId(), course.getId(), messageField.getText().trim());
+         requestDAO.create(RequestTypes.CERTIFICATION_APPLICATION, user.getId(),
+            admin.getId(), course.getId(), user.getId(), messageField.getText().trim());
+
             messageField.setText("");
             refresh();
         } catch (SQLException ex) {
