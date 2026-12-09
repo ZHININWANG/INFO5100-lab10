@@ -80,7 +80,7 @@ public class CourseManagementPanel extends JPanel {
     private void addCourse() {
         String title = titleField.getText().trim();
         Integer credits = parseCredits();
-        if (title.isEmpty() || credits == null) return;
+        if (!validate(title, credits)) return;
         try {
             courseDAO.create(title, descField.getText().trim(), credits,
                     user.getEnterpriseId());
@@ -96,7 +96,7 @@ public class CourseManagementPanel extends JPanel {
         if (row < 0) { showError("Select a course first."); return; }
         String title = titleField.getText().trim();
         Integer credits = parseCredits();
-        if (title.isEmpty() || credits == null) return;
+        if (!validate(title, credits)) return;
         try {
             int id = (int) model.getValueAt(row, 0);
             courseDAO.update(id, title, descField.getText().trim(), credits);
@@ -136,6 +136,17 @@ public class CourseManagementPanel extends JPanel {
         descField.setText("");
         creditsField.setText("");
     }
+
+        private boolean validate(String title, Integer credits) {
+        if (credits == null) return false; // parseCredits already showed the error
+        if (title.isEmpty()) { showError("Title is required."); return false; }
+        if (credits < 1 || credits > 12) {
+            showError("Credits must be between 1 and 12.");
+            return false;
+        }
+        return true;
+    }
+
 
     private void showError(String msg) {
         JOptionPane.showMessageDialog(this, msg, "Error", JOptionPane.ERROR_MESSAGE);
