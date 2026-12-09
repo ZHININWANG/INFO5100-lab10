@@ -16,3 +16,4 @@ public class SchoolAdminDashboard extends BaseDashboardFrame {
         return tabs;
     }
 }
+
