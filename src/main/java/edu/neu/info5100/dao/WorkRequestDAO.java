@@ -12,17 +12,24 @@ public class WorkRequestDAO {
 
     public void create(String requestType, int senderId, int receiverId,
                        int courseId, String message) throws SQLException {
+        create(requestType, senderId, receiverId, courseId, 0, message);
+    }
+
+    /** studentId is the student this request chain is about (0 = none). */
+    public void create(String requestType, int senderId, int receiverId,
+                       int courseId, int studentId, String message) throws SQLException {
         String sql = "INSERT INTO work_requests "
-                   + "(request_type, sender_id, receiver_id, course_id, status, message) "
-                   + "VALUES (?,?,?,?,?,?)";
+                   + "(request_type, sender_id, receiver_id, course_id, student_id, status, message) "
+                   + "VALUES (?,?,?,?,?,?,?)";
         try (Connection c = DBConnection.getConnection();
              PreparedStatement ps = c.prepareStatement(sql)) {
             ps.setString(1, requestType);
             ps.setInt(2, senderId);
             ps.setInt(3, receiverId);
             ps.setInt(4, courseId);
-            ps.setString(5, RequestStatus.PENDING.name());
-            ps.setString(6, message);
+            if (studentId > 0) ps.setInt(5, studentId); else ps.setNull(5, Types.INTEGER);
+            ps.setString(6, RequestStatus.PENDING.name());
+            ps.setString(7, message);
             ps.executeUpdate();
         }
     }
@@ -66,7 +73,7 @@ public class WorkRequestDAO {
 
     private WorkRequest map(ResultSet rs) throws SQLException {
         Timestamp ts = rs.getTimestamp("created_at");
-        return new WorkRequest(
+        WorkRequest r = new WorkRequest(
                 rs.getInt("id"),
                 rs.getString("request_type"),
                 rs.getInt("sender_id"),
@@ -75,5 +82,7 @@ public class WorkRequestDAO {
                 RequestStatus.valueOf(rs.getString("status")),
                 rs.getString("message"),
                 ts == null ? null : ts.toLocalDateTime());
+        r.setStudentId(rs.getInt("student_id"));
+        return r;
     }
 }

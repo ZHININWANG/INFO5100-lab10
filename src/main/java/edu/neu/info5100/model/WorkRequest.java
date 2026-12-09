@@ -8,6 +8,7 @@ public class WorkRequest {
     private final int senderId;
     private final int receiverId;
     private final int courseId;
+    private int studentId;
     private RequestStatus status;
     private String message;
     private LocalDateTime createdAt;
@@ -30,6 +31,8 @@ public class WorkRequest {
     public int getSenderId() { return senderId; }
     public int getReceiverId() { return receiverId; }
     public int getCourseId() { return courseId; }
+    public int getStudentId() { return studentId; }
+    public void setStudentId(int studentId) { this.studentId = studentId; }
     public RequestStatus getStatus() { return status; }
     public void setStatus(RequestStatus status) { this.status = status; }
     public String getMessage() { return message; }
