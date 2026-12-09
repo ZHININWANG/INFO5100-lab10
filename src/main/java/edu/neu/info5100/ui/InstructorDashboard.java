@@ -10,8 +10,7 @@ public class InstructorDashboard extends BaseDashboardFrame {
     @Override
     protected JComponent createContentPanel() {
         JTabbedPane tabs = new JTabbedPane();
-        tabs.addTab("Assigned Classes", placeholder("Classes assigned to me"));
-        tabs.addTab("Submit Results", placeholder("Submit student assessment results"));
+        tabs.addTab("Assigned Classes", new InstructorRequestPanel(user));
         return tabs;
     }
 }
