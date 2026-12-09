@@ -12,7 +12,7 @@ public class StudentDashboard extends BaseDashboardFrame {
         JTabbedPane tabs = new JTabbedPane();
         tabs.addTab("Browse Courses", new CourseBrowsePanel());
         tabs.addTab("My Requests", new StudentRequestPanel(user));
-        tabs.addTab("My Certificates", placeholder("Certificates I have earned"));
+        tabs.addTab("My Certificates", new StudentCertificatePanel(user));
         return tabs;
     }
 }

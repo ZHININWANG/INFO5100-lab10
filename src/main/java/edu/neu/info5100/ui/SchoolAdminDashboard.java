@@ -11,9 +11,7 @@ public class SchoolAdminDashboard extends BaseDashboardFrame {
     protected JComponent createContentPanel() {
         JTabbedPane tabs = new JTabbedPane();
         tabs.addTab("Student Requests", new SchoolRequestPanel(user));
-        tabs.addTab("Institute Requests", placeholder("Requests sent to the institute"));
-        tabs.addTab("Issue Certificates", placeholder("Approve results and issue certificates"));
+        tabs.addTab("Results & Certificates", new SchoolResultPanel(user));
         return tabs;
     }
 }
-
