@@ -158,3 +158,39 @@ Work was done on feature branches and merged into `main`:
 
 - Passwords are stored in plain text to keep the lab simple; a real system would hash them.
 - User account management (create / edit / delete users) is not part of the UI; users come from the seed data.
+
+## Screenshots
+
+All screenshots are stored in the [`screenshots/`](screenshots) folder.
+
+### Application screens (full certification workflow)
+
+| # | Screen | File |
+|---|--------|------|
+| 1 | Login | [01-login.png](screenshots/01-login.png) |
+| 2 | Student: browse courses | [02-student-browse-courses.png](screenshots/02-student-browse-courses.png) |
+| 3 | Student: application submitted (PENDING) | [03-student-applied.png](screenshots/03-student-applied.png) |
+| 4 | School admin: student requests | [04-school-admin-requests.png](screenshots/04-school-admin-requests.png) |
+| 5 | School admin: approve, seat request sent | [05-school-admin-approved.png](screenshots/05-school-admin-approved.png) |
+| 6 | Institute admin: seat requests | [06-institute-seat-requests.png](screenshots/06-institute-seat-requests.png) |
+| 7 | Institute admin: class assigned | [07-institute-class-assigned.png](screenshots/07-institute-class-assigned.png) |
+| 8 | Instructor: assigned classes | [08-instructor-assigned-classes.png](screenshots/08-instructor-assigned-classes.png) |
+| 9 | Instructor: result submitted | [09-instructor-result-submitted.png](screenshots/09-instructor-result-submitted.png) |
+| 10 | School admin: results and certificates | [10-school-admin-results.png](screenshots/10-school-admin-results.png) |
+| 11 | School admin: certificate issued | [11-school-admin-certificate-issued.png](screenshots/11-school-admin-certificate-issued.png) |
+| 12 | Student: certificate received | [12-student-certificate.png](screenshots/12-student-certificate.png) |
+| 13 | Institute admin: manage courses | [13-institute-manage-courses.png](screenshots/13-institute-manage-courses.png) |
+| 14 | Error handling: duplicate application | [14-error-duplicate-application.png](screenshots/14-error-duplicate-application.png) |
+
+### Database CRUD in MySQL Workbench
+
+| Operation | File |
+|-----------|------|
+| Schema (5 tables) | [wb-01-show-tables.png](screenshots/wb-01-show-tables.png) |
+| Read: users | [wb-02-users.png](screenshots/wb-02-users.png) |
+| Read: courses (before) | [wb-03-courses-before.png](screenshots/wb-03-courses-before.png) |
+| Create: new course | [wb-04-courses-create.png](screenshots/wb-04-courses-create.png) |
+| Update: course credits | [wb-05-courses-update.png](screenshots/wb-05-courses-update.png) |
+| Delete: course | [wb-06-courses-delete.png](screenshots/wb-06-courses-delete.png) |
+| Read: work requests (with `student_id`) | [wb-07-work-requests.png](screenshots/wb-07-work-requests.png) |
+| Read: issued certificate | [wb-08-certificates.png](screenshots/wb-08-certificates.png) |
